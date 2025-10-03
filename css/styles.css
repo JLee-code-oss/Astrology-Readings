@@ -1,0 +1,355 @@
+/* Reset and Ba/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667EEAFF 0%, #764BA2FF 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --card-background: rgba(255, 255, 255, 0);
+    --text-primary: #2d3748;
+    --text-secondary: #4a5568;
+    --border-color: #e2e8f0;
+    --focus-color: #667EEAFF;
+    --shadow-light: 0 15px 35px rgba(0,0,0,0.1);
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Background with image overlay */
+    background: 
+        linear-gradient(135deg, rgba(102, 126, 234, 0) 0%, rgba(118, 75, 162, 0.8) 100%),
+        url('assets/images/starry-sky.jpg') center center/cover no-repeat fixed;
+    /* Fallback gradient if image doesn't load */
+    background-color: #7786CCFF;
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    padding: 40px 0;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Card Styles */
+.card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 16px;
+    transition: var(--transition);
+    background: rgba(255,255,255,0.9);
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: white;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+/* Button Styles */
+button {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Result Sections */
+.chart-result, .appointment-result {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--secondary-gradient);
+    border-radius: 15px;
+    color: white;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Zodiac Wheel */
+.zodiac-wheel {
+    width: 300px;
+    height: 300px;
+    border: 3px solid var(--focus-color);
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+    background: conic-gradient(
+        from 0deg,
+        #ff6b6b 0deg 30deg,
+        #4ecdc4 30deg 60deg,
+        #45b7d1 60deg 90deg,
+        #96ceb4 90deg 120deg,
+        #ffeaa7 120deg 150deg,
+        #dda0dd 150deg 180deg,
+        #ff9ff3 180deg 210deg,
+        #54a0ff 210deg 240deg,
+        #5f27cd 240deg 270deg,
+        #00d2d3 270deg 300deg,
+        #ff9f43 300deg 330deg,
+        #ee5a24 330deg 360deg
+    );
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Time Slots */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.time-slot {
+    padding: 12px;
+    background: #f7fafc;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.time-slot:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.time-slot.selected {
+    background: var(--focus-color);
+    color: white;
+    border-color: var(--focus-color);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Appointments List */
+.appointments-list {
+    margin-top: 30px;
+}
+
+.appointments-list h3 {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.appointments-list-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.appointment-item {
+    background: #f7fafc;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 4px solid var(--focus-color);
+    transition: var(--transition);
+}
+
+.appointment-item:hover {
+    background: #edf2f7;
+    transform: translateX(5px);
+}
+
+.appointment-item strong {
+    color: var(--text-primary);
+}
+
+.appointment-item small {
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Chart Details */
+.chart-details {
+    text-align: center;
+}
+
+.chart-details h4 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.chart-details p {
+    margin: 8px 0;
+}
+
+.chart-details hr {
+    margin: 20px 0;
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* Custom Scrollbar */
+.appointments-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.appointments-list-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.appointments-list-container::-webkit-scrollbar-thumb {
+    background: var(--focus-color);
+    border-radius: 10px;
+}
+
+.appointments-list-container::-webkit-scrollbar-thumb:hover {
+    background: #4c51bf;
+}
+/* PAYMENT MODAL FIX - Add at the end of styles.css */
+.payment-modal {
+    display: none !important; /* Hidden by default */
+    position: fixed !important; /* Overlay positioning */
+    z-index: 10000 !important; /* Above everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.payment-modal-content {
+    position: relative;
+    background: white;
+    margin: 50px auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}

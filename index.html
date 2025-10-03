@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨- Astrology Charts & Readings</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <meta name="description" content="Generate your personalized miniature astrology birth chart and book professional reading.">
+    <meta name="keywords" content="astrology, birth chart, horoscope, readings, zodiac, natal chart">
+</head>
+<body>
+
+<div class="language-switcher">
+    <button class="lang-btn active" data-lang="en" onclick="Translations.setLanguage('en')">
+        🇺🇸 English
+    </button>
+    <button class="lang-btn" data-lang="es" onclick="Translations.setLanguage('es')">
+        🇪🇸 Español
+    </button>
+</div>
+
+<style>
+/* Language Switcher Styles */
+.language-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.lang-btn {
+    background: none;
+    border: 2px solid transparent;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: #666;
+    width: auto;
+    margin: 0;
+}
+
+.lang-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: #667eea;
+    transform: none;
+    box-shadow: none;
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .language-switcher {
+        top: 10px;
+        right: 10px;
+        padding: 5px;
+    }
+    
+    .lang-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+</style>
+    <div class="container">
+        <header>
+            <h1 data-i18n="header_title"></h1>
+            <p class="subtitle" data-i18n="header_subtitle"></p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chart Generation Section -->
+            <div class="card">
+                <h2 data-i18n="generate_chart"></h2>
+                <form id="chartForm">
+                    <div class="form-group">
+                        <label for="name" data-i18n="full_name"></label>
+                        <input type="text" id="name" name="name" type="text" autocomplete="given-name"
+                            placeholder="e.g., John Doe" data-i18n-placeholder="full_name_placeholder" required>
+                    </div>
+                    
+                    <div class="form-group">body
+                        <label for="birthDate" data-i18n="birth_date"></label>
+                        <input type="date" id="birthDate" name="birthDate" type="text" autocomplete="given-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthTime" data-i18n="birth_time"></label>
+                        <input type="time" id="birthTime" name="birthTime" required>
+                        <small>If unknown, use 12:00 PM</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthPlace" data-i18n="birth_place"></label>
+                        <input type="text" id="birthPlace" name="birthPlace" required placeholder="e.g., New York, USA" 
+                        type="text" autocomplete="birthPlace" >
+                    </div>
+                    
+                    <button type="submit" data-i18n="generate_chart_btn"></button>
+                </form>
+
+                <div id="chartResult" class="chart-result">
+                    <h3>Your Birth Chart</h3>
+                    <div class="zodiac-wheel"></div>
+                    <div id="chartDetails"></div>
+                </div>
+            </div>
+
+            <!-- Appointment Booking Section -->
+            <div class="card">
+                <h2 data-i18n="book_reading"></h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="clientName" data-i18n="your_name"></label>
+                        <input type="text" id="clientName" name="clientName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-i18n="email"></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" data-i18n="phone_number"></label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="readingType" data-i18n="type_of_reading"></label>
+                        <select id="readingType" name="readingType" required>
+                            <option value="" data-i18n="select reading type"></option>
+                            <option value="birth-chart" data-i18n="Birth Chart $180"></option>
+                            <option value="compatibility" data-i18n="Compatibility Reading $"></option>
+                            <option value="yearly" data-i18n="Yearly Forecast $"></option>
+                            <option value="career" data-i18n="Career Purpose $"></option>
+                            <option value="relationship" data-i18n="Relationship Reading $"></option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentDate" data-i18n="preferred_date"></label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="available_time_slots"></label>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot" data-time="09:00">9:00 AM</div>
+                            <div class="time-slot" data-time="10:30">10:30 AM</div>
+                            <div class="time-slot" data-time="12:00">12:00 PM</div>
+                            <div class="time-slot" data-time="13:30">1:30 PM</div>
+                            <div class="time-slot" data-time="15:00">3:00 PM</div>
+                            <div class="time-slot" data-time="16:30">4:30 PM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="questions" data-i18n="questions_focus_areas"></label>
+                        <textarea id="questions" name="questions" rows="4" 
+                                placeholder="What would you like to explore in your reading?"></textarea>
+                    </div>
+                    
+                    <button type="submit" data-i18n="book_appointment_btn"></button>
+                </form>
+
+                <div id="appointmentResult" class="appointment-result">
+                    <h3>Appointment Confirmed!</h3>
+                    <div id="appointmentDetails"></div>
+                </div>
+
+                <div class="appointments-list">
+                    <h3>Upcoming Appointments</h3>
+                    <div id="appointmentsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <div id="paymentModal" class="payment-modal">
+            <div class="payment-modal-content">
+                <span class="payment-close">&times;</span>
+                <h2 data-i18n="complete_payment"></h2>
+                
+                <div id="paymentSummary" class="payment-summary"></div>
+                
+                <div class="payment-options">
+                    <div class="payment-tabs">
+                        <button class="payment-tab active" data-tab="card" data-i18n="credit_card"></button>
+                        <button class="payment-tab" data-tab="paypal" data-i18n="paypal"></button>
+                        <button class="payment-tab" data-tab="crypto" data-i18n="crypto"></button>
+                    </div>
+                    
+                    <!-- Credit Card Form -->
+                    <div id="cardPayment" class="payment-form active">
+                        <form id="creditCardForm">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                <div class="card-icons">
+                                    <span class="card-icon visa">💳</span>
+                                    <span class="card-icon mastercard">💳</span>
+                                    <span class="card-icon amex">💳</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">MM/YY</label>
+                                    <input type="text" id="expiryDate" placeholder="12/25" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="John Doe">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billingEmail">Billing Email</label>
+                                <input type="email" id="billingEmail" placeholder="john@example.com">
+                            </div>
+                            
+                            <button type="submit" class="payment-btn">
+                                <span class="payment-btn-text" data-i18n="complete_payment_btn"></span>
+                                <span class="payment-btn-amount" id="cardPaymentAmount"></span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- PayPal Form -->
+                    <div id="paypalPayment" class="payment-form">
+                        <div class="paypal-container">
+                            <p data-i18n="paypal_redirect"></p>
+                            <button type="button" class="paypal-btn" id="paypalBtn">
+                                <span>Pay with PayPal</span>
+                                <span id="paypalAmount"></span>
+                            </button>
+                            <p><small>💡 You can pay with PayPal balance, bank account, or credit card</small></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Crypto Form -->
+                    <div id="cryptoPayment" class="payment-form">
+                        <div class="crypto-container">
+                            <p data-i18n="crypto_discount"></p>
+                            <div class="crypto-options">
+                                <div class="crypto-option" data-crypto="bitcoin">
+                                    <span class="crypto-icon">₿</span>
+                                    <span>Bitcoin</span>
+                                </div>
+                                <div class="crypto-option" data-crypto="ethereum">
+                                    <span class="crypto-icon">Ξ</span>
+                                    <span>Ethereum</span>
+                                </div>
+                                <div class="crypto-option" data-crypto="usdc">
+                                    <span class="crypto-icon">💰</span>
+                                    <span>USDC</span>
+                                </div>
+                            </div>
+                            <button type="button" class="crypto-btn" id="cryptoBtn">
+                                <span>Pay with Crypto</span>
+                                <span id="cryptoAmount"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-security">
+                    <p data-i18n="payment_security"></p>
+                    <div class="security-badges">
+                        <span class="badge">SSL</span>
+                        <span class="badge">PCI DSS</span>
+                        <span class="badge">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="data/zodiac-data.js"></script>
+    <script src="js/chart-generator.js"></script>
+    <script src="js/appointment-booking.js"></script>
+    <script src="js/payment-system.js"></script>
+    <script src="js/app.js"></script>
+
+<select id="languageSwitcher">
+  <option value="en">English</option>
+  <option value="es">Español</option>
+</select>
+<script>
+  document.getElementById('languageSwitcher').addEventListener('change', function() {
+    PaymentSystem.lang = this.value;
+    PaymentSystem.displayPaymentSummary();
+    PaymentSystem.updatePaymentAmounts();
+    // Re-render other UI as needed
+  });
+</script>
+</script>
+</div>
+</body>
+</html>

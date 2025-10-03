@@ -1,0 +1,201 @@
+/* Responsive Design */
+
+/* Tablet and smaller */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .zodiac-wheel {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    header {
+        padding: 30px 0;
+        margin-bottom: 30px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .card {
+        padding: 15px;
+        border-radius: 15px;
+    }
+    
+    .card h2 {
+        font-size: 1.5rem;
+    }
+    
+    .time-slots {
+        grid-template-columns: 1fr;
+    }
+    
+    .time-slot {
+        padding: 15px;
+    }
+    
+    .zodiac-wheel {
+        width: 200px;
+        height: 200px;
+    }
+    
+    button {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+    
+    input, select, textarea {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    .chart-result, .appointment-result {
+        padding: 20px;
+        margin-top: 20px;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+        padding: 40px;
+    }
+    
+    .main-content {
+        gap: 60px;
+    }
+    
+    h1 {
+        font-size: 4rem;
+    }
+    
+    .card {
+        padding: 40px;
+    }
+    
+    .zodiac-wheel {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .card {
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+    
+    button {
+        display: none;
+    }
+    
+    .zodiac-wheel {
+        border: 2px solid #333;
+    }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .zodiac-wheel {
+        border-width: 2px;
+    }
+    
+    input, select, textarea {
+        border-width: 1px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --card-background: rgba(45, 55, 72, 0.95);
+        --text-primary: #e2e8f0;
+        --text-secondary: #cbd5e0;
+        --border-color: #4a5568;
+    }
+    
+    .appointment-item {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .appointment-item:hover {
+        background: #4a5568;
+    }
+    
+    .time-slot {
+        background: #31415CFF;
+        color: #e2e8f0;
+        border-color: #4a5568;
+    }
+    
+    .time-slot:hover {
+        background: #3C475AFF;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+    
+    button:hover {
+        transform: none;
+    }
+    
+    .time-slot:hover {
+        transform: none;
+    }
+}
